@@ -10,8 +10,9 @@ function changeImage(img) {
     const load = new Image();
     load.src = img;
     load.onload = () => {
-        image.src = img;
-        requestAnimationFrame(() => {
+        image.addEventListener("transitionend", function handler() {
+            image.removeEventListener("transitionend", handler);
+            image.src = img;
             image.style.opacity = 1;
         });
     };
