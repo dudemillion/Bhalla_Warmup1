@@ -7,10 +7,14 @@ const back = document.getElementById("back");
 const over = document.getElementById("over");
 function changeImage(img) {
     image.style.opacity = 0;
-    setTimeout(() => {
+    const load = new Image();
+    load.src = img;
+    load.onload = () => {
         image.src = img;
-        image.style.opacity = 1;
-    }, 500);
+        requestAnimationFrame(() => {
+            image.style.opacity = 1;
+        });
+    };
 }
 function advanceScene() {
     if (sceneNumber == 1) {
